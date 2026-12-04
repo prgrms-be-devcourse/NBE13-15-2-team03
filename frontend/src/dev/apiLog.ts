@@ -5,9 +5,9 @@ export interface ApiCall {
   at: number
   method: string
   path: string
-  status: number
+  ok: boolean
   label: string
-  ms: number
+  ms: number | null
 }
 
 const LIMIT = 50
@@ -36,13 +36,18 @@ export const apiLog = {
 export async function recordCall(method: string, path: string, startedAt: number, res: Response | null) {
   const ms = Math.round(performance.now() - startedAt)
   const base = { at: Date.now(), method, path, ms }
-  if (!res) return apiLog.add({ ...base, status: 0, label: 'NETWORK_ERROR' })
+  if (!res) return apiLog.add({ ...base, ok: false, label: 'NETWORK_ERROR' })
   let text = STATUS_TEXT[res.status] ?? res.statusText
   if (!res.ok) {
     const body = (await res.clone().json().catch(() => null)) as { error?: string } | null
     text = body?.error ?? text
   }
-  apiLog.add({ ...base, status: res.status, label: `${res.status} ${text}`.trim() })
+  apiLog.add({ ...base, ok: res.ok, label: `${res.status} ${text}`.trim() })
+}
+
+// 실시간 연결로 받은 푸시를 호출 기록에 한 줄로 남긴다
+export function recordPush(destination: string, label: string) {
+  apiLog.add({ at: Date.now(), method: 'WS', path: destination, ok: true, label, ms: null })
 }
 
 export function useApiLog(): ApiCall[] {

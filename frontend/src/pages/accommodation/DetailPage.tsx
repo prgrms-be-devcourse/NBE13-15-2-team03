@@ -7,6 +7,7 @@ import {
   type AccommodationDetail,
   type Room,
 } from '../../api/accommodations.ts'
+import { openChatRoom } from '../../api/chat.ts'
 import { RESERVATIONS_KEY, createReservation } from '../../api/reservations.ts'
 import { ApiError } from '../../api/types.ts'
 import { useAuth } from '../../auth/authStore.ts'
@@ -35,6 +36,12 @@ const REJECTED: Record<string, { title: string; body: string }> = {
   ROOM_NOT_FOUND: { title: '객실을 찾을 수 없어요', body: '삭제된 객실이에요. 다른 객실을 골라 주세요.' },
   BLOCKED_BY_HOST: { title: '현재 이 숙소는 예약할 수 없어요', body: '다른 숙소를 찾아봐 주세요.' },
   FORBIDDEN: { title: '게스트 계정만 예약할 수 있어요', body: '호스트 계정으로는 예약할 수 없어요. 게스트 계정으로 로그인해 주세요.' },
+}
+
+const INQUIRY_REJECTED: Record<string, { title: string; body: string }> = {
+  CHAT_NOT_ALLOWED: { title: '현재 이 숙소에는 문의할 수 없어요', body: '다른 숙소를 찾아봐 주세요.' },
+  ACCOMMODATION_NOT_FOUND: { title: '숙소를 찾을 수 없어요', body: '삭제된 숙소예요. 다른 숙소를 찾아봐 주세요.' },
+  FORBIDDEN: { title: '게스트 계정만 문의할 수 있어요', body: '게스트 계정으로 로그인해 주세요.' },
 }
 
 function reservedWindows(): { from: string; to: string }[] {
@@ -99,6 +106,8 @@ function DetailContent({ id, data }: { id: string; data: AccommodationDetail }) 
   const [reserveError, setReserveError] = useState<string | null>(null)
   const [rejected, setRejected] = useState<ApiError | null>(null)
   const [payTarget, setPayTarget] = useState<PayTarget | null>(null)
+  const [inquiring, setInquiring] = useState(false)
+  const [inquiryFailed, setInquiryFailed] = useState<ApiError | null>(null)
 
   const room = data.rooms.find((r) => r.roomId === roomId) ?? null
   const rangesOf = (r: Room) => reserved.byRoom.get(r.roomId) ?? []
@@ -167,6 +176,19 @@ function DetailContent({ id, data }: { id: string; data: AccommodationDetail }) 
     setRejected(null)
   }
 
+  async function inquire() {
+    if (!user) return navigate('/login', { state: { from: `/accommodations/${id}` } })
+    setInquiring(true)
+    try {
+      const opened = await openChatRoom(data.accommodationId)
+      navigate(`/chats/${opened.roomId}`)
+    } catch (e) {
+      setInquiryFailed(e instanceof ApiError ? e : new ApiError(0, 'UNKNOWN', '잠시 뒤에 다시 시도해 주세요.'))
+    } finally {
+      setInquiring(false)
+    }
+  }
+
   const slots = Array.from({ length: GALLERY_SLOTS }, (_, i) => data.imageUrls[i] ?? null)
 
   return (
@@ -183,10 +205,17 @@ function DetailContent({ id, data }: { id: string; data: AccommodationDetail }) 
                 {ACCOMMODATION_TYPE_LABEL[data.type] ?? data.type}
               </Badge>
             </div>
-            <span className={styles.sub}>
-              {regionLabel(data.region)} · {[data.address, data.addressDetail].filter(Boolean).join(' ')} · 호스트{' '}
-              {data.host.nickname}
-            </span>
+            <div className={styles.subLine}>
+              <span className={styles.sub}>
+                {regionLabel(data.region)} · {[data.address, data.addressDetail].filter(Boolean).join(' ')} · 호스트{' '}
+                {data.host.nickname}
+              </span>
+              {(!user || user.role === 'GUEST') && (
+                <Button variant="soft" size="sm" disabled={inquiring} onClick={inquire}>
+                  문의하기
+                </Button>
+              )}
+            </div>
           </div>
           <a href="#reviews" className={styles.ratingLink}>
             <Star />
@@ -322,6 +351,16 @@ function DetailContent({ id, data }: { id: string; data: AccommodationDetail }) 
               </Button>
             ) : undefined
           }
+        />
+      )}
+      {inquiryFailed && (
+        <NoticeModal
+          open
+          onClose={() => setInquiryFailed(null)}
+          title={INQUIRY_REJECTED[inquiryFailed.code]?.title ?? '문의를 시작하지 못했어요'}
+          body={INQUIRY_REJECTED[inquiryFailed.code]?.body ?? inquiryFailed.message}
+          status={inquiryFailed.status}
+          code={inquiryFailed.code}
         />
       )}
 

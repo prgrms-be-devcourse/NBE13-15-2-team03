@@ -123,10 +123,11 @@ export function useAccommodations(query: AccommodationQuery) {
   })
 }
 
-export function useAccommodation(id: string) {
+export function useAccommodation(id: string, enabled = true) {
   return useQuery({
     queryKey: ['accommodations', id],
     queryFn: () => api.get<AccommodationDetail>(`/api/accommodations/${id}`),
+    enabled,
   })
 }
 

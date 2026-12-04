@@ -1,6 +1,8 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { useUnreadTotal } from '../api/chat.ts'
 import { useAllMyAccommodations } from '../api/host.ts'
 import { useAuth } from '../auth/authStore.ts'
+import { UnreadCount } from '../components/UnreadCount.tsx'
 import { Logo } from './Logo.tsx'
 import { useLogout } from './useLogout.ts'
 import styles from './HostSidebar.module.css'
@@ -13,6 +15,7 @@ export function HostSidebar() {
   const id = params.id ?? mine?.content[0]?.accommodationId
   const { user } = useAuth()
   const logout = useLogout()
+  const unread = useUnreadTotal(user !== null)
 
   const navs = [
     { to: '/host', label: '내 숙소', current: pathname === '/host' },
@@ -32,6 +35,7 @@ export function HostSidebar() {
       current: pathname.endsWith('/reservations'),
     },
     { to: '/host/blocks', label: '차단 관리', current: pathname === '/host/blocks' },
+    { to: '/host/chats', label: '문의', current: pathname.startsWith('/host/chats'), unread },
   ]
 
   return (
@@ -49,6 +53,7 @@ export function HostSidebar() {
             className={styles.navItem}
           >
             {n.label}
+            {n.unread !== undefined && <UnreadCount count={n.unread} />}
           </Link>
         ))}
       </nav>

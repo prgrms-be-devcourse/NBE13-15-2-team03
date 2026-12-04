@@ -43,6 +43,12 @@
   line-height: 1.2;
 }
 
+.subLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .sub {
   color: var(--sub);
 }

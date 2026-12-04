@@ -67,6 +67,23 @@
   cursor: default;
 }
 
+.socket {
+  white-space: nowrap;
+}
+
+.socket strong {
+  color: var(--dev-error);
+}
+
+.socket strong[data-status='connected'] {
+  color: var(--dev-ok);
+}
+
+.socket strong[data-status='idle'],
+.socket strong[data-status='connecting'] {
+  color: var(--dev-dim);
+}
+
 .dim {
   color: var(--dev-dim);
 }

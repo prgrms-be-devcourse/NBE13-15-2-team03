@@ -1,0 +1,29 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.nickname {
+  flex: none;
+  font-size: 18px;
+}
+
+.accommodation {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--sub);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

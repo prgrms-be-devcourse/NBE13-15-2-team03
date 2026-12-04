@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { reissue } from '../api/client.ts'
 import { useAuth } from '../auth/authStore.ts'
+import { useChatSocketStatus } from '../chat/chatSocket.ts'
+import type { ChatSocketStatus } from '../chat/chatSocket.ts'
 import { formatCountdown } from '../pages/reservation/rules.ts'
 import { useNow } from '../lib/useNow.ts'
 import { useApiLog } from './apiLog.ts'
@@ -9,15 +11,23 @@ import styles from './DevBar.module.css'
 const HEIGHT_VAR = '--devbar-height'
 const OPEN_HEIGHT = 168
 const CLOSED_HEIGHT = 68
+const SOCKET_LABEL: Record<ChatSocketStatus, string> = {
+  idle: '꺼짐',
+  connecting: '연결 중',
+  connected: '연결됨',
+  reconnecting: '다시 연결 중',
+  stopped: '멈춤',
+}
 
 function clock(at: number): string {
   const d = new Date(at)
   return [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, '0')).join(':')
 }
 
-// 개발 모드에서만 보이는 도구 바: 토큰 남은 시간, 재발급, 로그인 계정, 최근 API 호출
+// 개발 모드에서만 보이는 도구 바: 토큰 남은 시간, 재발급, 실시간 연결 상태, 로그인 계정, 최근 API 호출
 export function DevBar() {
   const { accessToken, expiresAt, user } = useAuth()
+  const socket = useChatSocketStatus()
   const calls = useApiLog()
   const now = useNow()
   const [open, setOpen] = useState(true)
@@ -56,6 +66,9 @@ export function DevBar() {
         ) : (
           <span className={styles.dim}>토큰 없음 · 공개 API만 호출할 수 있어요</span>
         )}
+        <span className={styles.socket}>
+          실시간 <strong data-status={socket}>{SOCKET_LABEL[socket]}</strong>
+        </span>
         <span className={styles.who}>{user ? `${user.loginId} · ${user.role} · userId ${user.userId}` : '비로그인'}</span>
         <button type="button" aria-expanded={open} className={styles.toggle} onClick={() => setOpen(!open)}>
           {open ? 'API 로그 접기' : `API 로그 펼치기 (${calls.length})`}
@@ -75,11 +88,11 @@ export function DevBar() {
               <span role="cell" className={styles.path} title={c.path}>
                 {c.path}
               </span>
-              <span role="cell" className={styles.status} data-ok={c.status >= 200 && c.status < 300}>
+              <span role="cell" className={styles.status} data-ok={c.ok}>
                 {c.label}
               </span>
               <span role="cell" className={styles.ms}>
-                {c.ms}ms
+                {c.ms !== null && `${c.ms}ms`}
               </span>
             </div>
           ))}

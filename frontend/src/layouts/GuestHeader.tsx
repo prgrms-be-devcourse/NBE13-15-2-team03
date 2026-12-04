@@ -1,6 +1,8 @@
 import { Link, useLocation } from 'react-router-dom'
+import { useUnreadTotal } from '../api/chat.ts'
 import { usePointBalance } from '../api/points.ts'
 import { useAuth } from '../auth/authStore.ts'
+import { UnreadCount } from '../components/UnreadCount.tsx'
 import { formatPoint } from '../lib/labels.ts'
 import { Logo } from './Logo.tsx'
 import { useLogout } from './useLogout.ts'
@@ -19,6 +21,7 @@ export function GuestHeader() {
   const { user } = useAuth()
   const logout = useLogout()
   const { data: point } = usePointBalance(user !== null)
+  const unread = useUnreadTotal(user !== null)
 
   return (
     <header className={styles.header}>
@@ -34,6 +37,14 @@ export function GuestHeader() {
             {n.label}
           </Link>
         ))}
+        <Link
+          to={user?.role === 'HOST' ? '/host/chats' : '/chats'}
+          aria-current={pathname.startsWith('/chats') ? 'page' : undefined}
+          className={styles.navItem}
+        >
+          문의
+          <UnreadCount count={unread} />
+        </Link>
       </nav>
       {user ? (
         <div className={styles.account}>

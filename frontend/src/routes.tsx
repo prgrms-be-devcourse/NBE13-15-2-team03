@@ -6,6 +6,7 @@ import { HostLayout } from './layouts/HostLayout.tsx'
 import { DetailPage } from './pages/accommodation/DetailPage.tsx'
 import { MainPage } from './pages/accommodation/MainPage.tsx'
 import { LoginPage } from './pages/account/LoginPage.tsx'
+import { ChatPage } from './pages/chat/ChatPage.tsx'
 import { MyReservationsPage } from './pages/reservation/MyReservationsPage.tsx'
 import { ReservationDetailPage } from './pages/reservation/ReservationDetailPage.tsx'
 import { MyPage } from './pages/account/MyPage.tsx'
@@ -41,6 +42,7 @@ export const router = createBrowserRouter([
           { path: '/reservations/:id', element: <ReservationDetailPage /> },
           { path: '/reviews', element: <MyReviewsPage /> },
           { path: '/points', element: <PointsPage /> },
+          { path: '/chats/:roomId?', element: <ChatPage area="guest" /> },
         ],
       },
       { path: '*', element: guest('페이지를 찾을 수 없어요') },
@@ -59,6 +61,7 @@ export const router = createBrowserRouter([
           { path: 'accommodations/:id/rooms', element: <HostRoomsPage /> },
           { path: 'accommodations/:id/reservations', element: <HostReservationsPage /> },
           { path: 'blocks', element: <HostBlocksPage /> },
+          { path: 'chats/:roomId?', element: <ChatPage area="host" /> },
           { path: '*', element: host('페이지를 찾을 수 없어요') },
         ],
       },
