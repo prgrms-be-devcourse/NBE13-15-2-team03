@@ -1,7 +1,7 @@
 # 숙소 예약 서비스 API 명세
 
-- 작성일: 2026-11-23 (최종 수정 2026-12-04, 미결제 예약 만료·체크아웃 후 포인트 적립 반영)
-- 기준 문서: `docs/erd.md`, `db/01_schema.sql` (테이블 15개: USERS, SOCIAL_USER, ACCOMMODATION, ACCOMMODATION_IMAGE, ROOM, ROOM_IMAGE, FEATURE, ACCOMMODATION_FEATURE, ROOM_FEATURE, RESERVATION, PAYMENT, POINT, POINT_HISTORY, REVIEW, REVIEW_IMAGE)
+- 작성일: 2026-11-23 (최종 수정 2026-12-07, 지역 값을 영문 코드로 정리)
+- 기준 문서: `docs/erd.md`, `db/01_schema.sql` (테이블 18개: USERS, SOCIAL_USER, ACCOMMODATION, ACCOMMODATION_IMAGE, ROOM, ROOM_IMAGE, FEATURE, ACCOMMODATION_FEATURE, ROOM_FEATURE, RESERVATION, PAYMENT, POINT, POINT_HISTORY, REVIEW, REVIEW_IMAGE, HOST_BLOCK, CHAT_ROOM, CHAT_MESSAGE. 뒤의 3개는 `db/01_schema.sql` 기준)
 - 범위: 엔드포인트 46개 (JSON API 43개, Spring Security가 처리하는 소셜 로그인 경로 2개, 채팅 실시간 알림 WebSocket 1개)
 - 명세 작성: 김진형
 - 담당 표기: A 임재상(인증·회원·소셜 로그인·보안 설정), B 김진형(숙소·객실), C 천승혁(예약·결제·예약 일정 조회), D 최건(포인트·리뷰·이미지 업로드·공통 모듈)
@@ -15,9 +15,7 @@
 | 2 | 토큰 전달과 만료 | Access 토큰은 응답 본문(`accessToken`)으로, Refresh 토큰은 `Set-Cookie` 헤더의 HttpOnly 쿠키로 전달한다. 쿠키 이름 `refreshToken`, `HttpOnly`, `Path=/api/auth`, `Max-Age`는 Refresh 수명. `SameSite`와 `Secure`는 서버 설정으로 정한다(기본 `SameSite=Lax`, `Secure` 없음). 프론트와 백엔드가 다른 사이트면 `SameSite=None; Secure`로 설정한다(0-1의 32번). Access 30분, Refresh 14일 | 3.2~3.4 | A |
 | 6 | 가입 입력 규칙 | 아이디 영문 소문자·숫자 4~20자, 비밀번호 8~64자(영문과 숫자 포함) | 3.1 |
 | 7 | enum 값 | `accommodation.type`은 확정(11/23 팀 합의). `room.grade`, `payment.method`는 ERD에 임시로 표기돼 있다. 값은 1.6에 있다 | 1.6 |
-| 8 | `region` 값 | 시도 단위 고정 값 17개 (`서울`, `부산`, `제주` 등) | 6, 7 |
 | 9 | `address_detail` 필수 여부 | ERD대로 필수 | 7.2 |
-| 10 | 숙소 목록 정렬 | `LATEST`(기본), `PRICE_ASC`, `PRICE_DESC` | 6.1 |
 | 11 | 예약 금액 계산 | `price × 박 수 + extra_person_fee × 초과 인원 × 박 수` | 9.1 |
 | 13 | 예약 취소 가능 시점 | 체크인 전날까지. 체크인 당일부터는 불가 | 9.4 |
 | 15 | 결제의 사용·적립 포인트 | `PAYMENT`에 포인트 컬럼이 없다. 응답의 `usedPoint`는 `POINT_HISTORY`에서 `reservation_id`와 `type`으로 찾는다. `earnedPoint`(10.1)는 결제 시점에 적립 내역이 없으므로 `amount`에서 계산한다. `PAYMENT.used_point` 컬럼을 추가하면 조회가 단순해진다 | 9.3, 10 |
@@ -53,6 +51,8 @@
 | 31 | 호스트 차단 | 호스트가 자기 숙소에 예약한 적 있는 게스트를 차단한다(`host_block` 테이블). 차단되면 그 호스트 숙소의 새 예약만 403 `BLOCKED_BY_HOST`("현재 이 숙소는 예약할 수 없습니다.")로 막고, 숙소는 그대로 보인다(비로그인 조회와 일관되게). 기존 예약은 유지. 해제하면 행을 삭제 | 9.1, 13     | A |
 | 32 | 프론트 연동 설정 | 프론트는 백엔드 주소를 직접 호출한다. 프론트 주소는 `http://localhost:5173`(로컬)과 `https://fe.be15-algo-study.xyz`(배포 테스트) 두 개다. **CORS**: 이 두 출처만 허용하고(`kdt.cors.allowed-origins`) 쿠키 전송을 허용한다. 허용 메서드는 GET, POST, PUT, PATCH, DELETE, OPTIONS, 허용 헤더는 `Authorization`, `Content-Type`. **소셜 로그인 후 돌아갈 주소**: `kdt.frontend.url`(환경변수 `FRONTEND_URL`, 기본 `http://localhost:5173`). **Refresh 쿠키**: `kdt.jwt.cookie-same-site`(`COOKIE_SAME_SITE`, 기본 `Lax`), `kdt.jwt.cookie-secure`(`COOKIE_SECURE`, 기본 `false`). 배포 프론트는 로컬 백엔드와 다른 사이트라서 `Lax`로는 재발급 요청에 쿠키가 실리지 않는다. 이때는 `FRONTEND_URL`을 배포 주소로, `COOKIE_SAME_SITE=None`, `COOKIE_SECURE=true`로 함께 바꾼다. `None`인데 `Secure`가 꺼져 있거나 값이 `Strict`·`Lax`·`None`이 아니면 서버가 시작되지 않는다 | 1, 3.2~3.4, 4.2 | A, D |
 | 33 | 숙소 문의 채팅 | 숙소 1개와 게스트 1명당 대화방 1개(`chat_room`, UNIQUE). 대화는 게스트만 시작하고, 호스트는 답장한다. 메시지 목록은 커서 방식(`before` 위로 스크롤, `after` 놓친 메시지)이고, 읽음은 방에 "마지막으로 읽은 메시지 id"만 저장한다. 호스트에게 차단된 게스트는 문의·메시지 불가(403 `CHAT_NOT_ALLOWED`). 숙소 삭제·상대 탈퇴 후에는 읽기만 가능(409 `CHAT_ROOM_CLOSED`). 메시지는 1~500자, 수정·삭제 없음. **보내기·읽음은 REST, 받기는 WebSocket(STOMP)**: 메시지 저장이 커밋된 뒤 대화방 두 사람의 `/user/queue/chat` 으로 보낸다. 브로커는 스프링 내장이라 서버 1대 기준이며, 여러 대로 늘리면 Redis Pub/Sub 으로 바꾼다 | 14 | A |
+| 8 | `region` 값 | 시·도 단위 고정 값 17개를 영문 코드로 주고받는다(값은 1.6). DB에도 같은 문자열로 저장한다. 등록·수정에서 목록에 없는 값을 보내면 400 `INVALID_INPUT`이다. 목록 조회(6.1)의 `region`은 정확히 일치하는 숙소만 돌려주므로 목록에 없는 값이면 빈 목록이다 | 1.6, 6, 7 | B |
+| 10 | 숙소 목록 정렬 | `LATEST`(기본), `PRICE_ASC`, `PRICE_DESC`로 확정. 세부 규칙은 6.1 | 6.1 | B |
 ## 1. 공통
 
 - Base URL: `/api` (소셜 로그인 경로 2개는 예외)
@@ -61,6 +61,7 @@
 - 날짜: `YYYY-MM-DD`, 일시: ISO 8601 (`2026-11-23T14:00:00`)
 - 금액과 포인트: 정수 (원, P)
 - 삭제: 모두 soft delete. 삭제된 데이터는 조회에서 제외하고 404로 응답한다.
+- 선택 파라미터: 필수가 `선택`인 쿼리 파라미터는 생략할 수 있다. 생략하면 기본값을 쓰고, 기본값이 없으면 그 조건을 적용하지 않는다.
 - CORS와 쿠키 설정: 0-1의 32번
 
 **권한 표기**
@@ -196,6 +197,7 @@
 | 컬럼 | API 필드 | 값 |
 |---|---|---|
 | `accommodation.type` | `type` | `HOTEL`, `MOTEL`, `PENSION`, `RESORT`, `POOL_VILLA`, `CAMPING` |
+| `accommodation.region` | `region` | `SEOUL`, `BUSAN`, `DAEGU`, `INCHEON`, `GWANGJU`, `DAEJEON`, `ULSAN`, `SEJONG`, `GYEONGGI`, `GANGWON`, `CHUNGBUK`, `CHUNGNAM`, `JEONBUK`, `JEONNAM`, `GYEONGBUK`, `GYEONGNAM`, `JEJU` |
 | `room.grade` | `grade` | `STANDARD`, `DELUXE`, `SUITE` |
 | `payment.method` | `method` | `CARD`, `BANK_TRANSFER`, `KAKAO_PAY` |
 | `users.role` | `role` | `GUEST`, `HOST`, `ADMIN` |
@@ -531,7 +533,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
 
 | 이름 | 타입 | 필수 | 기본값 | 설명 |
 |---|---|---|---|---|
-| `region` | string | 선택 | - | 지역. 정확히 일치하는 숙소만 |
+| `region` | string | 선택 | - | 지역 코드(1.6). 정확히 일치하는 숙소만 |
 | `type` | enum | 선택 | - | 숙소 유형 |
 | `featureIds` | long 목록 | 선택 | - | 숙소 편의시설 ID(6.4). 여러 개는 쉼표로 잇는다(`featureIds=1,2`) |
 | `minPrice` | int | 선택 | - | 1박 최저 가격. 0 이상 |
@@ -554,8 +556,6 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
 - 가격 정렬은 숙소의 `minPrice` 기준이다.
 - 편의시설 조건은 숙소 기준이고 객실 조건과 별개로 적용한다. 보낸 ID를 **모두** 가진 숙소만 포함한다(AND). 없는 ID나 객실용 ID를 보내면 400 `INVALID_FEATURE`다. 객실 편의시설로는 거르지 않는다.
 
-날짜 필터는 `RESERVATION` 테이블을 읽어야 하므로 예약 담당(C)의 엔티티가 나온 뒤 구현한다. 나머지 필터를 먼저 완성한다.
-
 **응답 200** `data.content[]`
 
 | 필드 | 타입 | 설명 |
@@ -563,7 +563,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
 | `accommodationId` | long | 숙소 ID |
 | `name` | string | 숙소명 |
 | `type` | enum | 숙소 유형 |
-| `region` | string | 지역 |
+| `region` | string | 지역 코드(1.6) |
 | `address` | string | 주소 (상세 주소 제외) |
 | `thumbnailUrl` | string, null | 대표 이미지 URL(id 오름차순 첫 이미지). 이미지가 없으면 null |
 | `minPrice` | int, null | 판매 중인 객실의 최저 1박 가격. 객실이 없으면 null |
@@ -579,7 +579,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
         "accommodationId": 12,
         "name": "해운대 오션뷰 호텔",
         "type": "HOTEL",
-        "region": "부산",
+        "region": "BUSAN",
         "address": "부산 해운대구 해운대해변로 100",
         "thumbnailUrl": "/images/2026/11/a1b2c3.jpg",
         "minPrice": 89000,
@@ -620,7 +620,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
 | `name` | string | 숙소명 |
 | `description` | string, null | 숙소 설명 |
 | `type` | enum | 숙소 유형 |
-| `region` | string | 지역 |
+| `region` | string | 지역 코드(1.6) |
 | `address` | string | 주소 |
 | `addressDetail` | string | 상세 주소 |
 | `imageUrls` | array | 숙소 이미지 URL 목록. id 오름차순이며 첫 번째가 대표 이미지. 없으면 빈 배열 |
@@ -654,7 +654,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
     "name": "해운대 오션뷰 호텔",
     "description": "해변까지 걸어서 3분 거리입니다.",
     "type": "HOTEL",
-    "region": "부산",
+    "region": "BUSAN",
     "address": "부산 해운대구 해운대해변로 100",
     "addressDetail": "본관",
     "imageUrls": ["/images/2026/11/a1b2c3.jpg", "/images/2026/11/d4e5f6.jpg"],
@@ -801,7 +801,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
 | `accommodationId` | long | 숙소 ID |
 | `name` | string | 숙소명 |
 | `type` | enum | 숙소 유형 |
-| `region` | string | 지역 |
+| `region` | string | 지역 코드(1.6) |
 | `address` | string | 주소 |
 | `thumbnailUrl` | string, null | 대표 이미지 URL(id 오름차순 첫 이미지). 이미지가 없으면 null |
 | `roomCount` | int | 삭제되지 않은 객실 수 |
@@ -816,7 +816,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
         "accommodationId": 12,
         "name": "해운대 오션뷰 호텔",
         "type": "HOTEL",
-        "region": "부산",
+        "region": "BUSAN",
         "address": "부산 해운대구 해운대해변로 100",
         "thumbnailUrl": "/images/2026/11/a1b2c3.jpg",
         "roomCount": 4,
@@ -847,7 +847,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
 | `name` | string | 필수 | 공백 제외 1~50자 |
 | `description` | string | 선택 | 255자 이하 |
 | `type` | enum | 필수 | 정의된 숙소 유형 중 하나 |
-| `region` | string | 필수 | 정의된 지역 값 중 하나 |
+| `region` | string | 필수 | 지역 코드(1.6) 중 하나 |
 | `address` | string | 필수 | 1~255자 |
 | `addressDetail` | string | 필수 | 1~255자 |
 | `imageUrls` | array | 선택 | 12.6이 돌려준 URL. 최대 10개. 첫 번째가 대표 이미지 |
@@ -858,7 +858,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
   "name": "해운대 오션뷰 호텔",
   "description": "해변까지 걸어서 3분 거리입니다.",
   "type": "HOTEL",
-  "region": "부산",
+  "region": "BUSAN",
   "address": "부산 해운대구 해운대해변로 100",
   "addressDetail": "본관",
   "imageUrls": ["/images/2026/11/a1b2c3.jpg", "/images/2026/11/d4e5f6.jpg"],
@@ -890,7 +890,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
 | `name` | string | 공백 제외 1~50자 |
 | `description` | string | 255자 이하 |
 | `type` | enum | 정의된 숙소 유형 중 하나 |
-| `region` | string | 정의된 지역 값 중 하나 |
+| `region` | string | 지역 코드(1.6) 중 하나 |
 | `address` | string | 1~255자 |
 | `addressDetail` | string | 1~255자 |
 | `imageUrls` | array | 최대 10개. 첫 번째가 대표 이미지 |
@@ -913,7 +913,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
     "name": "해운대 오션뷰 호텔 신관",
     "description": "2026년 12월 리모델링을 마쳤습니다.",
     "type": "HOTEL",
-    "region": "부산",
+    "region": "BUSAN",
     "address": "부산 해운대구 해운대해변로 100",
     "addressDetail": "본관",
     "imageUrls": ["/images/2026/11/a1b2c3.jpg", "/images/2026/11/d4e5f6.jpg"],
@@ -1303,7 +1303,7 @@ Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiJ9...; Path=/api/auth; Max-Age=120960
 | 이름 | 타입 | 필수 | 설명 |
 |---|---|---|---|
 | `status` | enum | 선택 | `PENDING`, `CONFIRMED`, `CANCELLED`, `FAILED` 중 하나만 조회 |
-| `roomId` | long | 선택 | 이 객실의 예약만 조회 |
+| `roomId` | long | 선택 | 이 객실의 예약만 조회. 이 숙소의 객실이 아니면 빈 목록 |
 | `page`, `size` | int | 선택 | 1.3 참고 |
 
 **응답 200** `data.content[]`
@@ -1869,7 +1869,6 @@ soft delete다. 삭제한 리뷰는 목록과 평균 평점 계산에서 빠진�
 | 담당 | 확인할 내용 |
 |---|---|
 | A 임재상 | 가입 입력 규칙(가정 6) |
-| B 김진형 | 지역 값(가정 8). 목록 정렬 옵션(가정 10) |
 | C 천승혁 | 금액 계산식(가정 11). 취소 가능 시점(가정 13). `PAYMENT.used_point` 컬럼 추가 여부(가정 15) |
 | D 최건 | 탈퇴한 회원의 포인트 적립(가정 34) |
 | 전원 | `address_detail` 필수 여부(가정 9). `room.grade`, `payment.method` 값 확정(가정 7) |
