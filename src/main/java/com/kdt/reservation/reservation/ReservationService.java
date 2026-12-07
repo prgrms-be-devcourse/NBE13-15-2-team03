@@ -56,6 +56,10 @@ public class ReservationService {
     //9.1 예약 생성
     @Transactional
     public ApiResponse<CreateReservationResponse> create(CreateReservationRequest request, Long userId) {
+        //체크아웃은 체크인보다 뒤여야 함 (nights가 0 이하가 되면 금액이 0/음수가 됨)
+        if (!request.checkOutDate().isAfter(request.checkInDate()))
+            throw new BusinessException(ErrorCode.INVALID_DATE_RANGE);
+
         //방 찾기
         //방이 없는경우 ROOM_NOT_FOUND 예외처리 (예외 아직 미구현상태, 이름 수정 필요)
         //roomId로 접근에 락을 겁니다
@@ -73,6 +77,16 @@ public class ReservationService {
         //예약인원이 최대 수용인원보다 많을경우
         if (request.guestCount() > room.getMax_capacity())
             throw new BusinessException(ErrorCode.GUEST_COUNT_EXCEEDED);
+
+        //같은 방에 겹치는 예약이 있으면 거절 (Room 락을 잡은 뒤라 동시 요청도 한 줄로 검사됨)
+        //PENDING은 결제 대기 중이라 방을 잡고 있는 것으로 보고, CANCELLED/FAILED는 방을 비운 것으로 본다
+        if (this.reservationRepository.existsOverlapping(
+                room.getId(),
+                request.checkInDate(),
+                request.checkOutDate(),
+                List.of(ReservationStatus.PENDING, ReservationStatus.CONFIRMED))) {
+            throw new BusinessException(ErrorCode.RESERVATION_DATE_CONFLICT);
+        }
 
         //LocalDateTime은 년/월/일/시간/분/초 가 각각 객체라서 int로 뽑으면 안된다고 합니다
         //그렇기에 ChoroUnit.DAYS.between()을 사용하였습니다

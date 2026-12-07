@@ -48,6 +48,20 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Reservation> findWithLockById(Long id);
 
+    // 같은 방에서 [checkIn, checkOut) 와 겹치는 진행 중 예약이 있는지
+    // 겹침 조건: 기존.checkIn < 새.checkOut AND 기존.checkOut > 새.checkIn (퇴실일 = 다음 입실일은 겹침 아님)
+    @Query("""
+            select count(r) > 0 from Reservation r
+            where r.room.id = :roomId
+              and r.status in :statuses
+              and r.check_in_date < :checkOut
+              and r.check_out_date > :checkIn
+            """)
+    boolean existsOverlapping(@Param("roomId") Long roomId,
+                              @Param("checkIn") LocalDate checkIn,
+                              @Param("checkOut") LocalDate checkOut,
+                              @Param("statuses") List<ReservationStatus> statuses);
+
     //6.3
     @Query("""
             SELECT r
