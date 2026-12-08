@@ -1,0 +1,126 @@
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.right > span {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.card {
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.table {
+  font-size: 14px;
+}
+
+.headRow,
+.row {
+  display: grid;
+  grid-template-columns: 90px 104px 96px minmax(0, 1fr) 240px 64px 120px 96px;
+  align-items: center;
+}
+
+.headRow {
+  height: 44px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.row {
+  height: 56px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.room {
+  overflow: hidden;
+  padding-right: 8px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.end {
+  text-align: right;
+}
+
+.price {
+  font-weight: 700;
+}
+
+.empty {
+  margin: 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-soft);
+  color: var(--sub);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.detail div {
+  display: flex;
+  gap: 16px;
+}
+
+.detail dt {
+  flex: none;
+  width: 80px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.detail dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.guest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modalActions {
+  display: flex;
+  gap: 8px;
+}
+
+.modalActions > * {
+  flex: 1;
+}
+
+.blockForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blockForm code {
+  align-self: flex-start;
+}
+
+.blockGuide {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+}

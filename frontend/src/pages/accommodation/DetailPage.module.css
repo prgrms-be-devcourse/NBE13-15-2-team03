@@ -1,0 +1,269 @@
+.state {
+  padding: 48px 240px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 80px 0;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleLine h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.subLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sub {
+  color: var(--sub);
+}
+
+.ratingLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ratingLink span {
+  font-weight: 400;
+  color: var(--sub);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 172px 172px;
+  gap: 12px;
+}
+
+.hero,
+.tile {
+  border-radius: 20px;
+}
+
+.hero {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.allPhotos {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.main {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 32px 80px 48px;
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.card h2,
+.rooms h2,
+.noBooking h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.card h3 {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.plain {
+  margin: 0;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.features span {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: var(--bg);
+  font-size: 14px;
+}
+
+.rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.noRoom {
+  margin: 0;
+  color: var(--sub);
+}
+
+.room {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.room[data-selected] {
+  outline: 2px solid var(--ink);
+}
+
+.roomPhoto {
+  flex: none;
+  width: 200px;
+  height: 150px;
+  border-radius: 14px;
+}
+
+.roomBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.roomName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.roomName strong {
+  font-size: 17px;
+}
+
+.grade {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.roomMeta {
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.roomFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.roomPrice {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.roomPrice strong {
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.noBooking {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  width: 380px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.noBooking p {
+  margin: 0;
+  color: var(--sub);
+}
+
+.allGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.allItem {
+  height: 200px;
+  border-radius: 14px;
+}

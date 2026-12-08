@@ -1,0 +1,67 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 80px;
+  padding: 0 16px 0 12px;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.thumb {
+  flex: none;
+  width: 76px;
+  height: 56px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.name strong {
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--sub);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rooms {
+  flex: none;
+  width: 72px;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}

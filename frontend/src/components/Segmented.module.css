@@ -1,0 +1,28 @@
+.group {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.item {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.item[aria-pressed='true'] {
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.group[data-surface='bg'] {
+  background: var(--bg);
+}

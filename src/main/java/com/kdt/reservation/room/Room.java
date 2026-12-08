@@ -2,6 +2,7 @@ package com.kdt.reservation.room;
 
 import com.kdt.reservation.accommodation.Accommodation;
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -19,6 +20,7 @@ import java.time.LocalDateTime;
 @Setter
 public class Room {
     @Id
+    @Setter(AccessLevel.NONE)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @ManyToOne(fetch = FetchType.LAZY)
@@ -32,7 +34,7 @@ public class Room {
     private int price;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Grade grade;
+    private RoomGrade grade;
     @Column(nullable = false)
     private int standard_capacity;
     @Column(nullable = false)

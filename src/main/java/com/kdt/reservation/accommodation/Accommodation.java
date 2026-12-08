@@ -30,7 +30,7 @@ public class Accommodation {
     private String description;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Type type;
+    private AccommodationType type;
     @Column(length = 20,nullable = false)
     private String region;
     @Column(length = 255,nullable = false)

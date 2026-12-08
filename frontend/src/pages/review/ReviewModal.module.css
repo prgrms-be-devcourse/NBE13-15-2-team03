@@ -1,0 +1,180 @@
+.stay {
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rating legend {
+  float: left;
+  padding: 0;
+  font-weight: 700;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--line);
+  cursor: pointer;
+}
+
+.star[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.score {
+  width: 44px;
+  text-align: right;
+  font-size: 17px;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.label span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sub);
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.count {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.control {
+  composes: control from '../../components/Field.module.css';
+}
+
+.textarea {
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  resize: none;
+}
+
+.control[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--primary-text);
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--primary-text);
+}
+
+.photoGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photos {
+  display: flex;
+  gap: 10px;
+}
+
+.photoItem {
+  position: relative;
+  width: 88px;
+  height: 88px;
+}
+
+.photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+}
+
+.remove {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.remove span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 88px;
+  height: 88px;
+  border: 1.5px dashed var(--sub);
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.add span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.add:disabled {
+  color: var(--sub);
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sub);
+  text-align: center;
+}

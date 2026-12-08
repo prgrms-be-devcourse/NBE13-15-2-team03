@@ -1,0 +1,149 @@
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 48px 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 440px;
+  padding: 36px;
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.invalid {
+  border-color: var(--primary-text);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.switch {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.switch a {
+  font-weight: 700;
+}
+
+.seed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 440px;
+  padding: 28px;
+  border: 1.5px dashed var(--sub);
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.seedHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dev {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.seedTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.seedDesc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.seedList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seedItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.seedRole > span {
+  width: 56px;
+  padding: 0;
+  font-size: 11px;
+}
+
+.seedWho {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.seedId {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.seedMeta {
+  font-size: 12px;
+  color: var(--sub);
+}

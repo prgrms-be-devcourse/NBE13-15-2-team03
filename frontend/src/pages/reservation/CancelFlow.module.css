@@ -1,0 +1,10 @@
+.note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}

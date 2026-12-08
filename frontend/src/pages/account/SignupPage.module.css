@@ -1,0 +1,97 @@
+.main {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 640px;
+  padding: 36px;
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.roles {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.roleGrid,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.roleGrid {
+  gap: 8px;
+}
+
+.fields {
+  gap: 16px;
+}
+
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.role[data-checked='true'] {
+  padding: 13.5px 15.5px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+
+.roleName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.role[data-checked='true'] .roleName {
+  font-weight: 700;
+}
+
+.roleName input {
+  margin: 0;
+}
+
+.roleDesc {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.switch {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.switch a {
+  font-weight: 700;
+}

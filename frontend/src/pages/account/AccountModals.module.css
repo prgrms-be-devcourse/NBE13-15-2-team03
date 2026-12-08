@@ -1,0 +1,77 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.rejectedActions {
+  margin-top: 6px;
+}
+
+.rejectedActions > :first-child {
+  flex: 1;
+}
+
+.rejectedActions > :last-child {
+  flex: 1.4;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 16px 16px 16px 34px;
+  border-radius: 16px;
+  background: var(--bg);
+  font-size: 14px;
+}
+
+.agree {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.agree input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.warnIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.reason {
+  margin: 0;
+  color: var(--sub);
+}

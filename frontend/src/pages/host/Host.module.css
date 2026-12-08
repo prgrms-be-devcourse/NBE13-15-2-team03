@@ -1,0 +1,52 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 48px 48px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+}
+
+.headLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.head h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.head h1 span {
+  font-size: 20px;
+  color: var(--sub);
+}
+
+.sub {
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.pick {
+  height: 48px;
+  min-width: 260px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  font-weight: 700;
+}
+
+.plus {
+  font-size: 20px;
+  line-height: 1;
+}

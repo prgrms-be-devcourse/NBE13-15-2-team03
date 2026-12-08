@@ -1,0 +1,28 @@
+.switch {
+  display: flex;
+  flex: none;
+  justify-content: flex-start;
+  width: 52px;
+  height: 32px;
+  padding: 3px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--disabled-text);
+  cursor: pointer;
+}
+
+.switch[aria-checked='true'] {
+  justify-content: flex-end;
+  background: var(--ink);
+}
+
+.switch:disabled {
+  cursor: not-allowed;
+}
+
+.switch span {
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--card);
+}

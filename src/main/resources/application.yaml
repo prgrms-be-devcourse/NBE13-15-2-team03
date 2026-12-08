@@ -15,3 +15,63 @@ spring:
       hibernate:
         format_sql: true
     open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+  mvc:
+    format:
+      date: iso
+      date-time: iso
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  security:  #소셜 로그인 (api-spec 4장)
+    oauth2:
+      client:
+        registration:
+          # 기본값(:local-dummy)을 둔 이유: .env 에 키가 없어도 켜지게 (소셜 로그인만 실패합니다)
+          kakao:
+            client-id: ${KAKAO_CLIENT_ID:local-dummy}
+            client-secret: ${KAKAO_CLIENT_SECRET:local-dummy}
+            client-authentication-method: client_secret_post   # 카카오는 시크릿을 POST 본문으로 받음
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: profile_nickname
+            client-name: Kakao
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:local-dummy}
+            client-secret: ${GOOGLE_CLIENT_SECRET:local-dummy}
+            scope: profile   # openid 를 안 넣어서 일반 OAuth2(카카오와 같은 경로로 하려고) 방식으로 처리됨
+        provider:
+          # 찾아보니 구글은 스프링이 주소를 이미 알고 있어서 안 적어도 된다고합니다
+          kakao:
+            authorization-uri: https://kauth.kakao.com/oauth/authorize
+            token-uri: https://kauth.kakao.com/oauth/token
+            user-info-uri: https://kapi.kakao.com/v2/user/me
+            user-name-attribute: id  # 카카오 응답에서 사용자 고유번호가 들어 있는 칸
+
+kdt:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-seconds: 1800       # 30분
+    refresh-seconds: 1209600   # 14일
+    cookie-secure: ${COOKIE_SECURE:false}
+    cookie-same-site: ${COOKIE_SAME_SITE:Lax}
+  login: # 로그인 실패 제한
+    max-failures: 5  # 이 횟수만큼 틀리면 잠금
+    lock-seconds: 600 # 10분
+  gcs:
+    bucket: ${GCS_BUCKET}
+    credentials-path: ${GCS_CREDENTIALS_PATH}
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:5173}
+  cors:
+    allowed-origins: http://localhost:5173,https://fe.be15-algo-study.xyz
+  delayed-job:
+    point-earn-recovery-cron: "0 30 11 * * *"
+    expire-recovery-interval: "PT1H"
+    point-earn-time: "11:00"
+
+

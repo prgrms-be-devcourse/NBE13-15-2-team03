@@ -1,0 +1,57 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-size: 12px;
+}
+
+.lg {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-size: 12px;
+}
+
+.sm {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  font-size: 11px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.warn {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.positive {
+  background: var(--positive-soft);
+  color: var(--positive);
+}
+
+.muted {
+  background: var(--line-soft);
+  color: var(--sub);
+}
+
+.neutral {
+  background: var(--line-soft);
+  color: var(--ink);
+}
+
+.dark {
+  background: var(--ink);
+  color: #ffffff;
+}

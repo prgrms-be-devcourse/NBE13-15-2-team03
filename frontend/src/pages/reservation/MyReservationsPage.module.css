@@ -1,0 +1,107 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 36px 240px 48px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.head h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.row[data-status='PENDING'] {
+  outline: 2px solid var(--accent);
+}
+
+.thumb {
+  flex: none;
+  width: 120px;
+  height: 96px;
+  border-radius: 14px;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.urgent {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.meta {
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.price {
+  flex: none;
+  width: 120px;
+  text-align: right;
+  font-size: 18px;
+}
+
+.row[data-status='CANCELLED'] .name,
+.row[data-status='FAILED'] .name {
+  color: var(--sub);
+}
+
+.row[data-status='CANCELLED'] .price,
+.row[data-status='FAILED'] .price {
+  color: var(--sub);
+  text-decoration: line-through;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 220px;
+}
+
+.pages {
+  padding: 4px 0;
+}

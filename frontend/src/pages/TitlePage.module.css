@@ -1,0 +1,15 @@
+.guest {
+  padding: 36px 240px 0;
+}
+
+.host {
+  padding: 28px 48px 16px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.2;
+}

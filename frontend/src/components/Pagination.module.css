@@ -1,0 +1,35 @@
+.nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.page,
+.step {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  cursor: pointer;
+}
+
+.page {
+  background: var(--card);
+}
+
+.page[aria-current='page'] {
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.step {
+  background: none;
+}
+
+.step:disabled {
+  color: var(--sub);
+  cursor: default;
+}

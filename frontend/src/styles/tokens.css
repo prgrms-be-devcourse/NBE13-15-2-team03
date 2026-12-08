@@ -1,0 +1,30 @@
+:root {
+  --ink: #222222;
+  --sub: #5e5e5e;
+  --line: #dddddd;
+  --line-soft: #ebebeb;
+  --bg: #f7f7f7;
+  --card: #ffffff;
+  --primary: #e31c5f;
+  --primary-soft: #ffe8ec;
+  --primary-text: #c1134e;
+  --accent: #ff385c;
+  --positive-soft: #e0f5f3;
+  --positive: #00665e;
+  --dim: #6f6f6f;
+  --overlay: rgba(0, 0, 0, 0.5);
+  --nav-active: #f0f0f0;
+  --disabled-text: #b0b0b0;
+  --ink-soft: #3a3a3a;
+  --dev-row: #2e2e2e;
+  --dev-text: #f7f7f7;
+  --dev-dim: #b0b0b0;
+  --dev-ok: #6fe0d2;
+  --dev-error: #ff8fa3;
+
+  --font-title: 'Jua', sans-serif;
+  --font-body: 'Noto Sans KR', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --page-width: 1440px;
+}

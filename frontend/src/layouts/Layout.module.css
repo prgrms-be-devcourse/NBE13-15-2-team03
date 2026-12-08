@@ -1,0 +1,18 @@
+.guest {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--devbar-height, 0px));
+  background: var(--bg);
+}
+
+.host {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - var(--devbar-height, 0px));
+  background: var(--bg);
+}
+
+.hostBody {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,53 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.error {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+.control {
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.control::placeholder {
+  color: var(--sub);
+}
+
+.control:disabled {
+  background: var(--bg);
+  color: var(--sub);
+}
+
+.control[readonly] {
+  border-color: var(--line-soft);
+  background: var(--bg);
+  color: var(--sub);
+}
+
+.invalid {
+  border-color: var(--primary-text);
+}
+
+.pill {
+  height: 44px;
+  border-radius: 22px;
+}

@@ -1,0 +1,297 @@
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 80px 32px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.searchForm {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.searchField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.searchField label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.searchField input,
+.searchField select {
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.fieldError {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+.main {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 32px 80px 0;
+}
+
+.filter {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 24px;
+  width: 280px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.filterHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filterHead h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.reset {
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--sub);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.group legend.tight {
+  margin-bottom: 4px;
+}
+
+.groupHint {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--bg);
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price input {
+  flex: 1;
+  width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+
+.price span {
+  color: var(--sub);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 8px;
+}
+
+.features label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.features input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding-bottom: 28px;
+}
+
+.resultHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.resultTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.resultTitle h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: var(--line-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.thumb {
+  height: 180px;
+}
+
+.type {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.addr {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 8px;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.count {
+  font-weight: 400;
+  color: var(--sub);
+}
+
+.amount {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.pages {
+  padding-top: 8px;
+}

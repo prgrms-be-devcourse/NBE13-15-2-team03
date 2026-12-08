@@ -15,8 +15,13 @@ public class ReviewImage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "review_id",nullable = false)
+    @JoinColumn(name = "review_id", nullable = false)
     private Review review;
-    @Column(columnDefinition = "text",nullable = false)
+    @Column(columnDefinition = "text", nullable = false)
     private String url;
+
+    public ReviewImage(Review review, String url) {
+        this.review = review;
+        this.url = url;
+    }
 }

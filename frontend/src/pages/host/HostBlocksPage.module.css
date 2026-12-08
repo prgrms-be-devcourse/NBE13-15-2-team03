@@ -1,0 +1,53 @@
+.guide {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.card {
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.table {
+  font-size: 14px;
+}
+
+.headRow,
+.row {
+  display: grid;
+  grid-template-columns: 100px 200px minmax(0, 1fr) 200px 96px;
+  align-items: center;
+}
+
+.headRow {
+  height: 44px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.row {
+  height: 56px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.nickname {
+  font-weight: 500;
+}
+
+.reason {
+  overflow: hidden;
+  padding-right: 16px;
+  color: var(--sub);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.end {
+  text-align: right;
+}
